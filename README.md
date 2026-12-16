@@ -51,6 +51,7 @@ src/charts.js       the SVG charts with their tooltips
 src/stats-view.js   the stats cards under the game
 src/units.js        centimetres and inches, saved settings
 brand/              copied in from the jor.dev brand
+og-image.png        1200x630 social preview, made with brand/scripts/og-image.sh
 ```
 
 ## Any issues?
