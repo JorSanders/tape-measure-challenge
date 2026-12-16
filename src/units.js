@@ -1,5 +1,20 @@
 export const assumedPixelsPerMillimetre = 96 / 25.4;
 
+export function guessPixelsPerMillimetre() {
+  const hasTouchScreen = window.matchMedia("(pointer: coarse)").matches;
+  const shortestSide = Math.min(window.screen.width, window.screen.height);
+  if (hasTouchScreen && shortestSide < 600) {
+    return 6.2;
+  }
+  if (hasTouchScreen) {
+    return 5.2;
+  }
+  if (/Macintosh/.test(navigator.userAgent) && window.devicePixelRatio >= 2) {
+    return 5;
+  }
+  return 4;
+}
+
 const pixelsPerMillimetreKey = "tape-measure-challenge.pixels-per-millimetre";
 const unitKey = "tape-measure-challenge.unit";
 

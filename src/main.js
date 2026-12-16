@@ -3,6 +3,7 @@ import { Game } from "./game.js";
 import { StatsView } from "./stats-view.js";
 import {
   assumedPixelsPerMillimetre,
+  guessPixelsPerMillimetre,
   loadPixelsPerMillimetre,
   loadUnit,
   savePixelsPerMillimetre,
@@ -61,7 +62,7 @@ function finishCalibration(newPixelsPerMillimetre) {
 function openCalibration() {
   showScreen("calibration");
   calibration.open({
-    pixelsPerMillimetre: pixelsPerMillimetre ?? assumedPixelsPerMillimetre,
+    pixelsPerMillimetre: pixelsPerMillimetre ?? guessPixelsPerMillimetre(),
     isAlreadyCalibrated: pixelsPerMillimetre !== null,
   });
 }
