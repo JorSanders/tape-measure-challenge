@@ -209,21 +209,6 @@ main {
   background: repeating-linear-gradient(90deg, #1d1d1d 0 2px, #f7f7f2 2px 4px, #1d1d1d 4px 5px, #f7f7f2 5px 8px);
 }
 
-.calibration-card.is-upright .card-label {
-  top: 8%;
-  left: 12%;
-  writing-mode: vertical-rl;
-}
-
-.calibration-card.is-upright .card-barcode {
-  bottom: 8%;
-  left: auto;
-  right: 12%;
-  width: 22%;
-  height: 46%;
-  background: repeating-linear-gradient(0deg, #1d1d1d 0 2px, #f7f7f2 2px 4px, #1d1d1d 4px 5px, #f7f7f2 5px 8px);
-}
-
 .calibration-coin {
   border-radius: 50%;
   box-shadow:

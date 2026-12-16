@@ -119,20 +119,8 @@ export class Calibration {
     });
   }
 
-  isUpright() {
-    return this.calibrationObject.shape === "card" && window.matchMedia("(max-width: 37.5rem)").matches;
-  }
-
-  drawnSize() {
-    const { widthMillimetres, heightMillimetres } = this.calibrationObject;
-    if (this.isUpright()) {
-      return { widthMillimetres: heightMillimetres, heightMillimetres: widthMillimetres };
-    }
-    return { widthMillimetres, heightMillimetres };
-  }
-
   fineStep() {
-    return 0.5 / this.drawnSize().widthMillimetres;
+    return 0.5 / this.calibrationObject.widthMillimetres;
   }
 
   selectObject(id) {
@@ -180,7 +168,7 @@ export class Calibration {
   updateLimits() {
     const handleRoom = 16;
     const availableWidth = this.pad.clientWidth - this.drawing.offsetLeft - handleRoom;
-    const largestFit = availableWidth / this.drawnSize().widthMillimetres;
+    const largestFit = availableWidth / this.calibrationObject.widthMillimetres;
     this.maximumPixelsPerMillimetre = Math.max(2, Math.min(12, largestFit));
     this.minimumPixelsPerMillimetre = 1.5;
     this.sizeInput.min = String(this.minimumPixelsPerMillimetre);
@@ -206,10 +194,9 @@ export class Calibration {
   }
 
   render() {
-    const { widthMillimetres, heightMillimetres } = this.drawnSize();
+    const { widthMillimetres, heightMillimetres } = this.calibrationObject;
     const width = widthMillimetres * this.pixelsPerMillimetre;
     const height = heightMillimetres * this.pixelsPerMillimetre;
-    this.drawing.classList.toggle("is-upright", this.isUpright());
     this.pad.style.setProperty("--drawing-width", `${width}px`);
     this.pad.style.setProperty("--drawing-height", `${height}px`);
     this.pad.style.setProperty("--pixels-per-millimetre", String(this.pixelsPerMillimetre));
@@ -270,7 +257,7 @@ export class Calibration {
     }
     const drawingLeft = this.drawing.getBoundingClientRect().left;
     const width = event.clientX - drawingLeft;
-    this.adjust(width / this.drawnSize().widthMillimetres);
+    this.adjust(width / this.calibrationObject.widthMillimetres);
   }
 
   endDrag(event) {
