@@ -74,7 +74,13 @@
           <legend class="visually-hidden">Object to calibrate with</legend>
           <div class="object-choices" id="calibration-objects"></div>
         </fieldset>
-        <p class="calibration-real-size muted" id="calibration-real-size" aria-live="polite"></p>
+        <div class="calibration-unit-row">
+          <p class="calibration-real-size muted" id="calibration-real-size" aria-live="polite"></p>
+          <div class="segmented" id="calibration-unit-switch" role="group" aria-label="Ruler unit" hidden>
+            <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+            <button type="button" data-unit="in" aria-pressed="false">inches</button>
+          </div>
+        </div>
         <p class="calibration-hint">Drag the arrows until the drawing matches the real object, or use the slider below.</p>
         <div class="calibration-pad" id="calibration-pad">
           <div class="calibration-drawing" id="calibration-drawing"></div>

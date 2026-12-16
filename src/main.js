@@ -65,6 +65,7 @@ function openCalibration() {
   calibration.open({
     pixelsPerMillimetre: pixelsPerMillimetre ?? guessPixelsPerMillimetre(),
     isAlreadyCalibrated: pixelsPerMillimetre !== null,
+    unit,
   });
 }
 
@@ -90,6 +91,7 @@ for (const button of unitButtons) {
     unit = chosen;
     saveUnit(unit);
     updateUnitButtons();
+    calibration.setUnit(unit);
     game.setUnit(unit);
     statsView.render(unit);
   });

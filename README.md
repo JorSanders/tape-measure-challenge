@@ -10,7 +10,8 @@ Live at **https://tape.jor.dev/**
    - any plastic card, like a loyalty, library, gym or transit card. You match its height (53.98 mm), so the rest of the card can run off the screen
    - a €2 coin (25.75 mm), a €1 coin (23.25 mm) or a US quarter (24.26 mm)
    - the short edge of an A4 sheet (210 mm)
-   - a ruler, matching the centimetre marks. Like the card, the rest of the ruler can run off the screen
+   - a ruler, matching the centimetre or inch marks. Like the card, the rest of the ruler can run off the screen
+   - with the ruler picked, a cm/inches switch, so it matches the ruler you have. It starts from a guess based on your time zone
    - drag one of the arrows, use the slider or the plus and minus buttons until the drawing matches the real thing. On a phone the drawing area runs edge to edge, so it can get as big as possible.
    - the calibration screen always comes first, because a game on the wrong scale is just frustrating. It starts from a guess based on your kind of device (phone, tablet, Mac or other computer), and the result is saved in your browser, so you only do this once per browser.
 2. It never ends. Each pull names a length in whole centimetres or inches, sized so it fits on your screen.

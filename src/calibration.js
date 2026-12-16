@@ -1,4 +1,7 @@
-import { assumedPixelsPerMillimetre } from "./units.js";
+import { assumedPixelsPerMillimetre, units } from "./units.js";
+
+const rulerNumbers = { cm: 10, in: 4 };
+const rulerTicksPerNumber = { cm: 10, in: 8 };
 
 const calibrationObjects = [
   {
@@ -50,7 +53,6 @@ const calibrationObjects = [
     id: "ruler",
     name: "A ruler",
     shape: "ruler",
-    measuredSide: "length",
     widthMillimetres: 100,
     heightMillimetres: 14,
     canRunOffScreen: true,
@@ -70,18 +72,28 @@ export class Calibration {
     this.sizeInput = root.querySelector("#calibration-size");
     this.readout = root.querySelector("#calibration-readout");
     this.realSize = root.querySelector("#calibration-real-size");
+    this.unitSwitch = root.querySelector("#calibration-unit-switch");
     this.pixelsPerMillimetre = assumedPixelsPerMillimetre;
     this.calibrationObject = calibrationObjects[0];
+    this.unit = units.cm;
     this.drag = null;
 
     this.buildPicker();
     this.bindEvents();
   }
 
-  open({ pixelsPerMillimetre, isAlreadyCalibrated }) {
+  open({ pixelsPerMillimetre, isAlreadyCalibrated, unit }) {
     this.pixelsPerMillimetre = pixelsPerMillimetre;
     this.hasAdjusted = isAlreadyCalibrated;
+    this.unit = unit;
     this.selectObject("card");
+  }
+
+  setUnit(unit) {
+    this.unit = unit;
+    if (!this.root.hidden) {
+      this.selectObject(this.calibrationObject.id);
+    }
   }
 
   buildPicker() {
@@ -137,8 +149,8 @@ export class Calibration {
   }
 
   realSizeText() {
-    const centimetres = Number((this.measuredMillimetres() / 10).toFixed(2));
-    return `Real ${this.calibrationObject.measuredSide}: ${centimetres} cm`;
+    const size = Number((this.measuredMillimetres() / this.unit.millimetres).toFixed(2));
+    return `Real ${this.calibrationObject.measuredSide}: ${size} ${this.unit.id}`;
   }
 
   fineStep() {
@@ -150,10 +162,15 @@ export class Calibration {
     if (!found) {
       throw new Error(`Unknown calibration object: ${id}`);
     }
-    this.calibrationObject = found;
+    this.calibrationObject = found.shape === "ruler" ? { ...found, widthMillimetres: rulerNumbers[this.unit.id] * this.unit.millimetres } : found;
     const radio = this.picker.querySelector(`input[value="${id}"]`);
     radio.checked = true;
-    this.realSize.textContent = this.realSizeText();
+    const isRuler = found.shape === "ruler";
+    this.realSize.hidden = isRuler;
+    this.unitSwitch.hidden = !isRuler;
+    if (!isRuler) {
+      this.realSize.textContent = this.realSizeText();
+    }
     this.drawing.className = `calibration-drawing calibration-${found.shape}`;
     if (found.metal) {
       this.drawing.dataset.metal = found.metal;
@@ -239,7 +256,7 @@ export class Calibration {
     if (!this.hasAdjusted && this.calibrationObject.isMeasuredByHeight) {
       this.readout.textContent = "Hold your card against the left edge and match the height. The rest can run off the screen.";
     } else if (!this.hasAdjusted && this.calibrationObject.shape === "ruler") {
-      this.readout.textContent = "Match the centimetre marks you can see. The rest can run off the screen.";
+      this.readout.textContent = "Match the numbered marks you can see. The rest can run off the screen.";
     } else if (!this.hasAdjusted) {
       this.readout.textContent = "Hold the real object against the drawing to compare.";
     } else if (atLimit) {
@@ -266,13 +283,18 @@ export class Calibration {
     context.font = "600 11px Montserrat, system-ui, sans-serif";
     context.textAlign = "center";
     context.textBaseline = "top";
-    for (let millimetre = 0; millimetre <= 100; millimetre += 1) {
-      const x = margin + millimetre * this.pixelsPerMillimetre;
-      const isCentimetre = millimetre % 10 === 0;
-      const tickLength = isCentimetre ? height : millimetre % 5 === 0 ? height * 0.65 : height * 0.4;
+    const ticksPerNumber = rulerTicksPerNumber[this.unit.id];
+    const tickMillimetres = this.unit.millimetres / ticksPerNumber;
+    const tickCount = rulerNumbers[this.unit.id] * ticksPerNumber;
+    for (let tick = 0; tick <= tickCount; tick += 1) {
+      const x = margin + tick * tickMillimetres * this.pixelsPerMillimetre;
+      const isNumbered = tick % ticksPerNumber === 0;
+      const isHalfway = tick % (ticksPerNumber / 2) === 0;
+      const isQuarter = this.unit.id === "in" && tick % 2 === 0;
+      const tickLength = isNumbered ? height : isHalfway ? height * 0.65 : isQuarter ? height * 0.5 : height * 0.4;
       context.fillRect(x - 0.5, 0, 1, tickLength);
-      if (isCentimetre) {
-        context.fillText(String(millimetre / 10), x, height + 2);
+      if (isNumbered) {
+        context.fillText(String(tick / ticksPerNumber), x, height + 2);
       }
     }
   }
