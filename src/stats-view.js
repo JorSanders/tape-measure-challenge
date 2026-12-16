@@ -108,10 +108,11 @@ export class StatsView {
     this.empty.hidden = attempts.length > 0;
     this.content.hidden = attempts.length === 0;
     if (attempts.length === 0) {
-      this.empty.textContent =
-        allAttempts.length === 0
-          ? "Nothing yet. Pull a tape first."
-          : `No pulls in ${unitNamePlural(unit)} yet.`;
+      const gameLink = document.createElement("a");
+      gameLink.href = "#game-screen";
+      gameLink.textContent = "Play the game first";
+      const intro = allAttempts.length === 0 ? "No stats yet." : `No pulls in ${unitNamePlural(unit)} yet.`;
+      this.empty.replaceChildren(`${intro} `, gameLink, ".");
       return;
     }
     drawScatterChart(this.scatterChart, attempts, unit);
