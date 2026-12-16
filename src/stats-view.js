@@ -75,6 +75,8 @@ export class StatsView {
     this.content = find("#stats-content");
     this.scatterChart = find("#chart-scatter");
     this.totalTile = find("#tile-total");
+    this.bestTile = find("#tile-best");
+    this.bestDetail = find("#tile-best-detail");
     this.ratingTiles = ratingTiles.map(({ rating, id }) => ({
       rating,
       count: find(`#tile-${id}`),
@@ -123,6 +125,10 @@ export class StatsView {
 
   renderTiles(attempts, unit) {
     this.totalTile.textContent = attempts.length;
+    const best = attempts.reduce((closest, attempt) => (Math.abs(offIn(unit, attempt)) < Math.abs(offIn(unit, closest)) ? attempt : closest));
+    const bestOff = Number(offIn(unit, best).toFixed(2));
+    this.bestTile.textContent = bestOff === 0 ? "Spot on" : `${Math.abs(bestOff).toFixed(2)} ${unit.id} ${bestOff > 0 ? "over" : "short"}`;
+    this.bestDetail.textContent = `for ${unit.formatTarget(best.target)}`;
     for (const tile of this.ratingTiles) {
       const count = attempts.filter((attempt) => ratingOf(unit, attempt) === tile.rating).length;
       tile.count.textContent = count;
