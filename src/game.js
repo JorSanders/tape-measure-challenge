@@ -180,10 +180,18 @@ export class Game {
     const error = errorPercentage(attempt);
     const targetText = this.unit.formatTarget(this.target);
     const differenceText = `${this.unit.format(Math.abs(difference))} ${difference > 0 ? "over" : "short"}`;
+    const exactPulled = pulledMillimetres / this.unit.millimetres;
+    const exactDifference = Number((exactPulled - this.target).toFixed(1));
+    const isPerfect = rating === "Perfect";
+    const perfectText =
+      exactDifference === 0
+        ? "spot on"
+        : `${this.unit.formatPrecise(Math.abs(exactDifference))} ${exactDifference > 0 ? "over" : "short"}`;
+    const pulledText = isPerfect ? this.unit.formatPrecise(exactPulled) : this.unit.format(guess);
 
     let headline = differenceText;
-    if (rating === "Perfect") {
-      headline = "Perfect";
+    if (isPerfect) {
+      headline = `Perfect, ${perfectText}`;
     } else if (rating) {
       headline = `${rating}, ${differenceText}`;
     }
@@ -191,13 +199,13 @@ export class Game {
     await this.tape.reveal({
       targetMillimetres,
       targetLabel: `Target ${targetText}`,
-      guessLabel: `You ${this.unit.format(guess)}`,
-      differenceLabel: rating === "Perfect" ? "Perfect" : differenceText,
+      guessLabel: `You ${pulledText}`,
+      differenceLabel: isPerfect ? headline : differenceText,
       tipLabel: headline,
     });
 
     this.resultHeadline.textContent = headline;
-    this.resultDetail.textContent = `You pulled ${this.unit.format(guess)}, the target was ${targetText}.`;
+    this.resultDetail.textContent = `You pulled ${pulledText}, the target was ${targetText}.`;
 
     this.resultBadge.hidden = previousBest === null || error >= previousBest;
     this.result.hidden = false;

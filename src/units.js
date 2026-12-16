@@ -39,6 +39,10 @@ function formatInches(value) {
   return `${wholeInches}${fraction} in`;
 }
 
+function formatOneDecimal(value, symbol) {
+  return `${Number(value.toFixed(1))} ${symbol}`;
+}
+
 export const units = {
   cm: {
     id: "cm",
@@ -49,6 +53,7 @@ export const units = {
     closeWithin: 1,
     round: (value) => roundToStep(value, 0.5),
     format: formatCentimetres,
+    formatPrecise: (value) => formatOneDecimal(value, "cm"),
     formatTarget: (value) => `${value} cm`,
   },
   in: {
@@ -60,6 +65,7 @@ export const units = {
     closeWithin: 0.5,
     round: (value) => roundToStep(value, 0.25),
     format: formatInches,
+    formatPrecise: (value) => formatOneDecimal(value, "in"),
     formatTarget: (value) => (value === 1 ? "1 inch" : `${value} inches`),
   },
 };
