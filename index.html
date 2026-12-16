@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tape measure challenge: can you pull out 15 cm without looking?</title>
+    <meta name="description" content="The tape measure challenge from TikTok, in your browser. Calibrate your screen with a bank card or a coin, then pull out a tape measure to a length without seeing the numbers. It keeps going as long as you want and tracks your stats locally, in centimetres or inches." />
+    <link rel="canonical" href="https://tape.jor.dev/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tape.jor.dev/" />
+    <meta property="og:title" content="Tape measure challenge: can you pull out 15 cm without looking?" />
+    <meta property="og:description" content="The tape measure challenge from TikTok, in your browser. Calibrate your screen, then pull out a tape measure to a length without seeing the numbers." />
+    <meta property="og:image" content="https://tape.jor.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tape measure challenge by jor.dev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tape measure challenge: can you pull out 15 cm without looking?" />
+    <meta name="twitter:description" content="The tape measure challenge from TikTok, in your browser. Calibrate your screen, then pull out a tape measure to a length without seeing the numbers." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="./favicon.ico" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preload" href="./brand/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./brand/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./brand/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./brand/tokens.css" />
+    <link rel="stylesheet" href="./brand/base.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./brand/theme.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tape measure challenge",
+        "url": "https://tape.jor.dev/",
+        "description": "The tape measure challenge from TikTok, in your browser. Calibrate your screen with a bank card or a coin, then pull out a tape measure to a length without seeing the numbers.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Jor Sanders", "url": "https://jor.dev" }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand-link" href="https://jor.dev" aria-label="jor.dev">
+        <img class="only-light" src="./brand/logo/wordmark.svg" alt="jor.dev" />
+        <img class="only-dark" src="./brand/logo/wordmark-on-dark.svg" alt="jor.dev" />
+      </a>
+      <div class="theme-picker" role="group" aria-label="Color scheme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="page-header">
+        <h1>Tape measure challenge</h1>
+        <p class="muted">Someone names a length, you pull out the tape without looking at the numbers. Then you flip it over and face the truth.</p>
+      </header>
+
+      <section class="screen" id="calibration-screen" aria-labelledby="calibration-heading" hidden>
+        <h2 id="calibration-heading">First, how big is your screen?</h2>
+        <p class="muted">Your browser has no idea how big a real centimetre is on your screen. So grab something with a known size, hold it flat against the screen and resize the drawing until it matches.</p>
+
+        <fieldset class="object-picker">
+          <legend>What do you have nearby?</legend>
+          <div class="object-choices" id="calibration-objects"></div>
+        </fieldset>
+        <p class="calibration-detail" id="calibration-detail"></p>
+
+        <div class="calibration-pad" id="calibration-pad">
+          <div class="calibration-drawing" id="calibration-drawing"></div>
+          <div class="calibration-handle" id="calibration-handle" aria-hidden="true"></div>
+        </div>
+
+        <div class="calibration-controls">
+          <button type="button" class="button button-outline step-button" id="calibration-smaller" aria-label="A bit smaller">−</button>
+          <label class="size-field">
+            <span>Size</span>
+            <input type="range" id="calibration-size" min="1.5" max="12" step="0.001" value="3.78" />
+          </label>
+          <button type="button" class="button button-outline step-button" id="calibration-bigger" aria-label="A bit bigger">+</button>
+        </div>
+        <p class="calibration-readout muted" id="calibration-readout" aria-live="polite"></p>
+
+        <div class="actions">
+          <button type="button" class="button" id="calibration-done" disabled>It matches, let's play</button>
+        </div>
+      </section>
+
+      <section class="screen" id="game-screen" aria-labelledby="game-heading" hidden>
+        <h2 class="visually-hidden" id="game-heading">The challenge</h2>
+        <div class="game-panel">
+          <div class="game-bar">
+            <p class="game-progress">
+              <span id="attempt-label">Attempt 1</span>
+            </p>
+            <nav class="game-links" aria-label="Game">
+              <button type="button" class="button button-outline small-button" id="recalibrate-button" aria-describedby="calibration-status">Recalibrate</button>
+              <span class="calibration-status" id="calibration-status"></span>
+            </nav>
+          </div>
+
+          <div class="prompt" id="prompt">
+            <div class="prompt-row">
+              <p class="prompt-line">Pull out <strong id="target-text">15 cm</strong></p>
+              <div class="segmented" role="group" aria-label="Unit">
+                <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+                <button type="button" data-unit="in" aria-pressed="false">inches</button>
+              </div>
+            </div>
+            <div class="prompt-message">
+              <p class="muted" id="hint-text"></p>
+              <div class="result" id="result" aria-live="polite" hidden>
+                <p class="result-headline"><span class="visually-hidden" id="result-headline"></span> <span class="badge" id="result-badge" hidden>New personal best</span></p>
+                <p class="result-text" id="result-detail"></p>
+              </div>
+            </div>
+          </div>
+          <p class="narrow-notice" id="narrow-notice" hidden>This window is too short to pull out much tape. Try making it taller, or use a bigger screen.</p>
+        </div>
+
+        <div class="stage is-vertical" id="stage">
+          <div class="stage-track">
+          <div class="tape-measure">
+            <div class="tape">
+              <div class="tape-blade">
+                <div class="tape-face tape-back">
+                  <div class="tape-rivets"></div>
+                </div>
+                <div class="tape-face tape-front">
+                  <canvas class="tape-markings"></canvas>
+                  <div class="tape-plate"></div>
+                </div>
+                <div class="tape-hook-tab">
+                  <div class="tape-hook-tip"></div>
+                  <div class="tape-hook-bend"></div>
+                  <div class="tape-hook-side tape-hook-side-top"></div>
+                  <div class="tape-hook-side tape-hook-side-bottom"></div>
+                </div>
+              </div>
+              <div class="tape-hook" role="slider" aria-orientation="vertical" tabindex="-1" aria-label="Tape hook, drag it or use the arrow keys to pull out the tape. Press enter to lock in." aria-valuetext="Hidden until you lock in"></div>
+            </div>
+
+            <svg class="tape-housing" viewBox="0 0 140 140" aria-hidden="true">
+              <defs>
+                <path id="housing-outline" d="M44 5 H90 C108 5 122 15 126 33 L128.6 83 Q128.8 85 131 85 H136 Q140 85 140 89 V133 Q140 137 136 137 H26 Q4 137 4 115 V45 C4 21 20 5 44 5 Z" />
+                <path id="housing-bumper" d="M4 62 C8 84 14 99 24 110 C33 120 44 125 58 125 H99 C105 125 108 121 108 114 V92 Q108 85 115 85 H136 Q140 85 140 89 V133 Q140 137 136 137 H26 Q4 137 4 115 Z" />
+                <path id="housing-belt-clip" d="M54 31 H66 Q71 31 71 36 V50 Q71 53 68.5 55 L67.4 104.5 Q67.2 112.5 60 112.5 Q52.8 112.5 52.6 104.5 L51.5 55 Q49 53 49 50 V36 Q49 31 54 31 Z" />
+                <path id="housing-screw-cross" d="M-1.9 0 H1.9 M0 -1.9 V1.9" fill="none" stroke="#3a3c3e" stroke-width="0.9" stroke-linecap="round" />
+                <clipPath id="housing-shape"><use href="#housing-outline" /></clipPath>
+                <linearGradient id="housing-shell" x1="1" y1="0.65" x2="0" y2="0.35">
+                  <stop offset="0" stop-color="#f9d85a" />
+                  <stop offset="0.4" stop-color="#f1bf1e" />
+                  <stop offset="1" stop-color="#d09c10" />
+                </linearGradient>
+                <radialGradient id="housing-crown" gradientUnits="userSpaceOnUse" cx="92" cy="74" r="58">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.26" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="housing-shell-edge" gradientUnits="userSpaceOnUse" x1="6" y1="10" x2="128" y2="80">
+                  <stop offset="0" stop-color="#94690a" />
+                  <stop offset="0.6" stop-color="#c2920e" />
+                  <stop offset="1" stop-color="#fff0ac" />
+                </linearGradient>
+                <linearGradient id="housing-rubber" gradientUnits="userSpaceOnUse" x1="140" y1="137" x2="20" y2="70">
+                  <stop offset="0" stop-color="#404245" />
+                  <stop offset="0.35" stop-color="#2b2d2f" />
+                  <stop offset="1" stop-color="#19191a" />
+                </linearGradient>
+                <linearGradient id="housing-rubber-edge" gradientUnits="userSpaceOnUse" x1="140" y1="137" x2="4" y2="62">
+                  <stop offset="0" stop-color="#84878b" />
+                  <stop offset="0.5" stop-color="#4c4e51" />
+                  <stop offset="1" stop-color="#0d0d0d" />
+                </linearGradient>
+                <linearGradient id="housing-boss-edge" gradientUnits="userSpaceOnUse" x1="34" y1="40" x2="82" y2="86">
+                  <stop offset="0" stop-color="#7a5600" stop-opacity="0.55" />
+                  <stop offset="0.5" stop-color="#7a5600" stop-opacity="0.08" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0.7" />
+                </linearGradient>
+                <linearGradient id="housing-steel" gradientUnits="userSpaceOnUse" x1="49" y1="0" x2="71" y2="0">
+                  <stop offset="0" stop-color="#8b8e92" />
+                  <stop offset="0.3" stop-color="#cfd1d3" />
+                  <stop offset="0.72" stop-color="#f6f6f7" />
+                  <stop offset="1" stop-color="#b9bcbf" />
+                </linearGradient>
+                <radialGradient id="housing-screw-head" cx="0.66" cy="0.66" r="0.8">
+                  <stop offset="0" stop-color="#fbfbfb" />
+                  <stop offset="0.55" stop-color="#b4b7ba" />
+                  <stop offset="1" stop-color="#6f7275" />
+                </radialGradient>
+                <linearGradient id="housing-recess-edge" x1="0.15" y1="0.15" x2="0.85" y2="0.85">
+                  <stop offset="0" stop-color="#fff2b0" stop-opacity="0.8" />
+                  <stop offset="1" stop-color="#4a3000" stop-opacity="0.85" />
+                </linearGradient>
+                <linearGradient id="housing-edge-light" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="124" y2="0">
+                  <stop offset="0" stop-color="#7a5600" stop-opacity="0.3" />
+                  <stop offset="0.55" stop-color="#7a5600" stop-opacity="0" />
+                  <stop offset="0.6" stop-color="#fff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0.6" />
+                </linearGradient>
+                <linearGradient id="housing-lock" gradientUnits="userSpaceOnUse" x1="121" y1="0" x2="134.6" y2="0">
+                  <stop offset="0" stop-color="#1b1c1d" />
+                  <stop offset="0.7" stop-color="#2c2e30" />
+                  <stop offset="1" stop-color="#4b4e51" />
+                </linearGradient>
+                <g id="housing-screw">
+                  <circle r="4.4" fill="#9a7309" />
+                  <circle r="4.4" fill="none" stroke="url(#housing-recess-edge)" stroke-width="0.9" />
+                  <circle r="3" fill="url(#housing-screw-head)" stroke="#55585b" stroke-width="0.4" />
+                </g>
+              </defs>
+              <use href="#housing-outline" fill="url(#housing-shell)" />
+              <g clip-path="url(#housing-shape)">
+                <rect width="140" height="140" fill="url(#housing-crown)" />
+                <path d="M6.6 62 V45 C6.6 23 22 7.6 44 7.6 H88 C95 7.5 101.5 9 107 11.8" fill="none" stroke="url(#housing-edge-light)" stroke-width="2.4" />
+                <path d="M107 11.8 C115.2 16 121.3 23.3 123.8 33.4 L126.2 80" fill="none" stroke="url(#housing-edge-light)" stroke-width="1.3" stroke-linecap="round" />
+                <rect x="120.6" y="37.6" width="9" height="39.8" rx="3.2" fill="#a67c08" stroke="url(#housing-recess-edge)" stroke-width="0.7" />
+                <circle cx="58" cy="63" r="33" fill="#fff" fill-opacity="0.05" stroke="url(#housing-boss-edge)" stroke-width="1.3" />
+                <circle cx="58" cy="63" r="27.5" fill="none" stroke="#7a5600" stroke-opacity="0.22" stroke-width="0.6" />
+                <rect x="9.4" y="49" width="3.2" height="11" rx="1.6" fill="#6f5003" stroke="url(#housing-recess-edge)" stroke-width="0.7" />
+                <use href="#housing-bumper" fill="url(#housing-rubber)" />
+                <path d="M4 62 C8 84 14 99 24 110 C33 120 44 125 58 125 H99 C105 125 108 121 108 114 V92 Q108 85 115 85 H131" fill="none" stroke="#000" stroke-opacity="0.55" stroke-width="1.2" />
+                <path d="M128.8 88 V134.6" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="1" />
+                <path d="M127.9 88 V134.6" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="0.5" />
+                <path d="M63 128.5 V134 M69 128.5 V134 M75 128.5 V134 M81 128.5 V134 M87 128.5 V134 M93 128.5 V134" fill="none" stroke="#0a0a0b" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M61.8 128.5 V134 M67.8 128.5 V134 M73.8 128.5 V134 M79.8 128.5 V134 M85.8 128.5 V134 M91.8 128.5 V134" fill="none" stroke="#fff" stroke-opacity="0.13" stroke-width="0.6" stroke-linecap="round" />
+                <rect x="137" y="88.4" width="4" height="45.2" rx="1" fill="#050505" />
+                <path d="M136.5 90 V132" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="0.7" />
+              </g>
+              <path d="M4 62 V45 C4 21 20 5 44 5 H90 C108 5 122 15 126 33 L128.6 83" fill="none" stroke="url(#housing-shell-edge)" stroke-width="1.2" />
+              <path d="M128.6 83 Q128.8 85 131 85 H136 Q140 85 140 89 V133 Q140 137 136 137 H26 Q4 137 4 115 V62" fill="none" stroke="url(#housing-rubber-edge)" stroke-width="1.1" />
+              <g class="tape-housing-lock">
+                <path d="M121.7 40.3 H130.5 Q133.7 40.3 133.7 43.5 V61.3 Q133.7 64.5 130.5 64.5 H121.7 Q120.1 64.5 120.1 62.9 V41.9 Q120.1 40.3 121.7 40.3 Z" fill="#3d2a00" fill-opacity="0.35" />
+                <path d="M122.6 41 H131.4 Q134.6 41 134.6 44.2 V62 Q134.6 65.2 131.4 65.2 H122.6 Q121 65.2 121 63.6 V42.6 Q121 41 122.6 41 Z" fill="url(#housing-lock)" stroke="#0a0a0b" stroke-width="0.5" />
+                <path d="M129.6 46.2 H134.2 M129.6 50.4 H134.2 M129.6 54.6 H134.2 M129.6 58.8 H134.2" fill="none" stroke="#060607" stroke-width="1.2" />
+                <path d="M129.6 45.4 H134.2 M129.6 49.6 H134.2 M129.6 53.8 H134.2 M129.6 58 H134.2" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="0.5" />
+                <path d="M134.2 44.6 V61.8 Q134.2 64.8 131.4 64.8 H128" fill="none" stroke="#8f9296" stroke-width="0.7" stroke-linecap="round" />
+              </g>
+              <use href="#housing-screw" x="27" y="29" />
+              <use href="#housing-screw-cross" transform="translate(27 29) rotate(18)" />
+              <use href="#housing-screw" x="104" y="24" />
+              <use href="#housing-screw-cross" transform="translate(104 24) rotate(-32)" />
+              <use href="#housing-screw" x="24" y="93" />
+              <use href="#housing-screw-cross" transform="translate(24 93) rotate(41)" />
+              <use href="#housing-screw" x="114" y="70" />
+              <use href="#housing-screw-cross" transform="translate(114 70) rotate(7)" />
+              <use href="#housing-belt-clip" fill="#4a3000" fill-opacity="0.28" transform="translate(-1.6 -1.2)" />
+              <use href="#housing-belt-clip" fill="#4a3000" fill-opacity="0.16" transform="translate(-3.4 -2.6)" />
+              <use href="#housing-belt-clip" fill="url(#housing-steel)" stroke="#5f6266" stroke-width="0.5" />
+              <path d="M53.3 102.5 H66.7 V104.5 Q66.5 111.8 60 111.8 Q53.5 111.8 53.3 104.5 Z" fill="#fff" fill-opacity="0.35" />
+              <path d="M52.6 101.5 H67.4" fill="none" stroke="#000" stroke-opacity="0.2" stroke-width="0.7" />
+              <path d="M60 60 V96" fill="none" stroke="#7e8185" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M59 60.5 V95.5" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="0.7" stroke-linecap="round" />
+              <circle cx="60" cy="42" r="4.3" fill="url(#housing-screw-head)" stroke="#55585b" stroke-width="0.5" />
+              <use href="#housing-screw-cross" transform="translate(60 42) rotate(28) scale(1.35)" />
+            </svg>
+          </div>
+
+          <div class="marker marker-target" aria-hidden="true"><span class="marker-value"></span></div>
+          <div class="marker marker-guess" aria-hidden="true"><span class="marker-value"></span></div>
+          <div class="dimension" aria-hidden="true"><span class="dimension-label"></span></div>
+          </div>
+          <p class="tip-result" aria-hidden="true"></p>
+          <a class="stats-hint" id="stats-hint" href="#stats-section" hidden>See your stats <span aria-hidden="true">↓</span></a>
+          <button type="button" class="button tape-action" disabled>Lock in</button>
+        </div>
+
+      </section>
+
+      <section class="stats" id="stats-section" aria-labelledby="stats-heading" hidden>
+        <div class="stats-header">
+          <h2 id="stats-heading">Your stats</h2>
+        </div>
+        <p class="muted">Saved in this browser only.</p>
+
+        <p class="stats-empty" id="stats-empty" hidden></p>
+
+        <div id="stats-content" hidden>
+          <section class="chart-card card" aria-labelledby="scatter-heading">
+            <h3 id="scatter-heading">Asked versus pulled</h3>
+            <p class="muted">Above the line is over, below is short.</p>
+            <ul class="chart-legend">
+              <li><span class="chart-key chart-key-short"></span>Short</li>
+              <li><span class="chart-key chart-key-neutral"></span>Spot on</li>
+              <li><span class="chart-key chart-key-over"></span>Over</li>
+            </ul>
+            <div class="chart" id="chart-scatter"></div>
+          </section>
+
+          <section class="card" aria-label="How your pulls went">
+            <dl class="stat-tiles">
+              <div class="stat-tile"><dt>Total</dt><dd class="stat-value" id="tile-total"></dd></div>
+              <div class="stat-tile"><dt>Perfect</dt><dd class="stat-value" id="tile-perfect"></dd><dd class="stat-detail" id="tile-perfect-share"></dd></div>
+              <div class="stat-tile"><dt>Great</dt><dd class="stat-value" id="tile-great"></dd><dd class="stat-detail" id="tile-great-share"></dd></div>
+              <div class="stat-tile"><dt>Close</dt><dd class="stat-value" id="tile-close"></dd><dd class="stat-detail" id="tile-close-share"></dd></div>
+              <div class="stat-tile"><dt>Further off</dt><dd class="stat-value" id="tile-further"></dd><dd class="stat-detail" id="tile-further-share"></dd></div>
+            </dl>
+          </section>
+
+          <section class="chart-card card" aria-labelledby="adjustments-heading">
+            <h3 id="adjustments-heading">Do your adjustments help?</h3>
+            <p class="stats-sentence" id="adjustments-text"></p>
+            <div class="chart" id="chart-adjustments"></div>
+          </section>
+
+          <section class="chart-card card" aria-labelledby="speed-heading">
+            <h3 id="speed-heading">Quick versus careful</h3>
+            <p class="stats-sentence" id="speed-text"></p>
+            <div class="chart" id="chart-speed"></div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="button button-outline" id="stats-clear">Delete all stats</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>I saw the tape measure challenge on TikTok, where someone names a length and you pull out a tape measure without looking, and wanted to play it without owning a tape measure. Calibrate your screen with a bank card, a euro coin, a quarter, A4 paper or a ruler, then keep pulling in centimetres or inches while your stats pile up in this browser.</p>
+      <p>Everything runs in your browser. Your calibration is saved in your browser so you only do it once.</p>
+      <p class="site-footer-tagline">Provided free of charge, without tracking. For the love of the game.</p>
+      <p class="site-footer-meta">
+        <span>Made by <a href="https://jor.dev">Jor Sanders</a></span>
+        <a href="https://github.com/JorSanders/tape-measure-challenge">Source on GitHub</a>
+        <a href="https://github.com/JorSanders/tape-measure-challenge/issues">Found a problem?</a>
+      </p>
+    </footer>
+  </body>
+</html>

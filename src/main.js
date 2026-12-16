@@ -1,0 +1,101 @@
+import { Calibration } from "./calibration.js";
+import { Game } from "./game.js";
+import { StatsView } from "./stats-view.js";
+import {
+  assumedPixelsPerMillimetre,
+  loadPixelsPerMillimetre,
+  loadUnit,
+  savePixelsPerMillimetre,
+  saveUnit,
+  units,
+} from "./units.js";
+
+history.scrollRestoration = "manual";
+
+const screens = {
+  calibration: document.querySelector("#calibration-screen"),
+  game: document.querySelector("#game-screen"),
+};
+const statsSection = document.querySelector("#stats-section");
+const unitButtons = document.querySelectorAll("[data-unit]");
+const calibrationStatus = document.querySelector("#calibration-status");
+
+let pixelsPerMillimetre = loadPixelsPerMillimetre();
+let unit = loadUnit();
+
+function showScreen(name) {
+  for (const [screenName, screen] of Object.entries(screens)) {
+    const isActive = screenName === name;
+    screen.hidden = !isActive;
+    screen.classList.toggle("is-entering", isActive);
+  }
+  statsSection.hidden = name !== "game";
+  document.body.classList.toggle("is-playing", name === "game");
+  window.scrollTo(0, 0);
+}
+
+function updateCalibrationStatus() {
+  calibrationStatus.textContent =
+    pixelsPerMillimetre === null ? "Not calibrated yet" : `1 cm is ${(pixelsPerMillimetre * 10).toFixed(1)} px here`;
+}
+
+function updateUnitButtons() {
+  for (const button of unitButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.unit === unit.id));
+  }
+}
+
+function startGame() {
+  showScreen("game");
+  game.start({ pixelsPerMillimetre, unit });
+  statsView.render(unit);
+}
+
+function finishCalibration(newPixelsPerMillimetre) {
+  pixelsPerMillimetre = newPixelsPerMillimetre;
+  savePixelsPerMillimetre(pixelsPerMillimetre);
+  updateCalibrationStatus();
+  startGame();
+}
+
+function openCalibration() {
+  showScreen("calibration");
+  calibration.open({
+    pixelsPerMillimetre: pixelsPerMillimetre ?? assumedPixelsPerMillimetre,
+    isAlreadyCalibrated: pixelsPerMillimetre !== null,
+  });
+}
+
+const calibration = new Calibration(screens.calibration, { onDone: finishCalibration });
+const game = new Game({ gameScreen: screens.game, onAttemptSaved: () => statsView.render(unit) });
+const statsView = new StatsView(statsSection, { onCleared: () => game.refreshAfterStatsChange() });
+
+for (const button of unitButtons) {
+  button.addEventListener("click", () => {
+    const chosen = units[button.dataset.unit];
+    if (!chosen || chosen === unit) {
+      return;
+    }
+    unit = chosen;
+    saveUnit(unit);
+    updateUnitButtons();
+    game.setUnit(unit);
+    statsView.render(unit);
+  });
+}
+
+document.querySelector("#recalibrate-button").addEventListener("click", openCalibration);
+
+const skippedCalibrationEarlier =
+  pixelsPerMillimetre !== null && Math.abs(pixelsPerMillimetre - assumedPixelsPerMillimetre) < 0.0001;
+if (skippedCalibrationEarlier) {
+  pixelsPerMillimetre = null;
+}
+
+updateUnitButtons();
+updateCalibrationStatus();
+if (pixelsPerMillimetre === null) {
+  openCalibration();
+} else {
+  startGame();
+}

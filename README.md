@@ -1,0 +1,59 @@
+# Tape measure challenge
+
+I kept seeing the tape measure challenge on TikTok: someone names a length, the other person pulls out a tape measure without looking at the numbers, and then everyone finds out how wrong they were. I wanted to play it without owning a tape measure, so I made a browser version. The tricky part is that a browser has no idea how big a real centimetre is on your screen, so it starts by asking you to calibrate with something you have lying around.
+
+Live at **https://tape.jor.dev/**
+
+## Features
+
+1. Calibration with something you have nearby:
+   - a bank, credit or ID card (85.6 mm wide)
+   - a €2 coin (25.75 mm), a €1 coin (23.25 mm) or a US quarter (24.26 mm)
+   - the short edge of an A4 sheet (210 mm)
+   - a ruler, matching 0 to 10 cm
+   - drag the handle, use the slider or the plus and minus buttons until the drawing matches the real thing
+   - you can't play until you've calibrated, because a game on the wrong scale is just frustrating. The result is saved in your browser, so you only do this once per browser.
+2. It never ends. Each attempt names a length in whole centimetres or inches, sized so it fits on your screen.
+3. Like in the TikToks, the tape is held at the bottom of the screen and you pull the hook up. You can grab the hook, the tape or the housing just below it. You only see the blank back of the tape while pulling. The game fills the whole first screen with the text on the left and the tape on the right, and the jor.dev header, intro and stats come after it.
+4. When you let go, a Lock in button shows up right next to the hook. It flips the tape over, drops a line where you should have stopped, and shows how far off you were right next to the tip of the tape, rounded to half a centimetre (or a quarter inch). Spot on is perfect, half a centimetre off is great and within a centimetre is close (a quarter and half an inch in inches). Go again appears in the same spot. Beat your best attempt and you get a badge for it. From your third attempt a See your stats link shows up under Go again. Your stats sit right below the game and update after every attempt.
+5. Stats, saved only in your browser and counted per unit, so inches don't mix with centimetres. They show from your first attempt: a dot chart of what I asked versus what you pulled, your totals for Perfect, Great, Close and Further off, whether moving the tape after letting go helps, and whether quick or careful pulls do better. You can delete them all.
+6. Centimetres or inches, switchable right next to the target. The first time it guesses from your time zone: inches in the US, Liberia and Myanmar, centimetres everywhere else. The inch tape has sixteenths, red boxes every 16 inches and foot markers, like a real one.
+7. Keyboard works too: focus the hook, arrow keys move 1 mm (shift for 10 mm), enter locks it in.
+
+I tested it in Chrome on a laptop and in Chrome's phone emulation. I haven't tried it on a real phone yet, so the touch dragging is untested.
+
+## Why calibration
+
+CSS has a `cm` unit, but it isn't a real centimetre. CSS defines 1 inch as 96 pixels and the browser scales those pixels to whatever your screen and zoom level are, so `10cm` in CSS can easily be 7 or 13 real centimetres. Nothing in the browser tells you the physical size of the screen, so the only honest way is to hold something with a known size against it.
+
+## Run locally
+
+```sh
+python3 -m http.server 8765
+```
+
+Then open http://localhost:8765.
+
+## Files
+
+```
+index.html          the page
+style.css           styles, built on brand/tokens.css and base.css
+src/main.js         entry module, switches between calibration and the game
+src/calibration.js  the calibration objects and the resize controls
+src/tape.js         the tape measure: housing, dragging, markings, flip and retract
+src/game.js         endless rounds, ratings and the personal best badge
+src/stats.js        saving attempts and the numbers behind the stats
+src/charts.js       the SVG charts with their tooltips
+src/stats-view.js   the stats cards under the game
+src/units.js        centimetres and inches, saved settings
+brand/              copied in from the jor.dev brand
+```
+
+## Any issues?
+
+This is a hobby project I have spent quite some hours on. If you have any issues, feel free to open a GitHub issue or contact me. Otherwise, this code is unlicensed, so do whatever you want with it: https://unlicense.org/
+
+## Buy me a coffee
+
+Don't. If you let me know you used or enjoyed this, you have already made the best donation.
