@@ -8,7 +8,7 @@ const calibrationObjects = [
     id: "card",
     name: "Any card",
     shape: "card",
-    measuredSide: "height",
+    realSizeMillimetres: [85.6, 53.98],
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
     isMeasuredByHeight: true,
@@ -18,7 +18,6 @@ const calibrationObjects = [
     id: "euro-2",
     name: "€2 coin",
     shape: "coin",
-    measuredSide: "diameter",
     widthMillimetres: 25.75,
     heightMillimetres: 25.75,
     metal: "euro-2",
@@ -27,7 +26,6 @@ const calibrationObjects = [
     id: "euro-1",
     name: "€1 coin",
     shape: "coin",
-    measuredSide: "diameter",
     widthMillimetres: 23.25,
     heightMillimetres: 23.25,
     metal: "euro-1",
@@ -36,7 +34,6 @@ const calibrationObjects = [
     id: "quarter",
     name: "US quarter",
     shape: "coin",
-    measuredSide: "diameter",
     widthMillimetres: 24.26,
     heightMillimetres: 24.26,
     metal: "quarter",
@@ -45,7 +42,7 @@ const calibrationObjects = [
     id: "a4",
     name: "A4 paper",
     shape: "paper",
-    measuredSide: "short edge",
+    realSizeMillimetres: [210, 297],
     widthMillimetres: 210,
     heightMillimetres: 50,
     isHiddenOnSmallScreens: true,
@@ -171,8 +168,9 @@ export class Calibration {
   }
 
   realSizeText() {
-    const size = Number((this.measuredMillimetres() / this.unit.millimetres).toFixed(2));
-    return `Real ${this.calibrationObject.measuredSide}: ${size} ${this.unit.id}`;
+    const sizesInMillimetres = this.calibrationObject.realSizeMillimetres ?? [this.measuredMillimetres()];
+    const sizes = sizesInMillimetres.map((millimetres) => Number((millimetres / this.unit.millimetres).toFixed(2)));
+    return `Real size: ${sizes.join(" × ")} ${this.unit.id}`;
   }
 
   fineStep() {
