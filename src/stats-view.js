@@ -12,6 +12,7 @@ import {
 } from "./stats.js";
 
 const attemptsBeforeHint = 3;
+const minimumAdjustedPulls = 3;
 const ratingTiles = [
   { rating: "Perfect", id: "perfect" },
   { rating: "Great", id: "great" },
@@ -135,19 +136,17 @@ export class StatsView {
 
   renderAdjustments(attempts, unit) {
     const result = adjustments(attempts);
-    this.adjustmentsChart.hidden = result.tracked.length === 0;
-    if (result.tracked.length === 0) {
-      this.adjustmentsText.textContent = startsNextPull;
+    const enough = result.adjusted.length >= minimumAdjustedPulls;
+    this.adjustmentsChart.hidden = !enough;
+    if (!enough) {
+      this.adjustmentsText.textContent = `Shows up after ${minimumAdjustedPulls} pulls where you move the tape after letting go. So far: ${result.adjusted.length}.`;
       return;
     }
-    this.adjustmentsText.textContent =
-      result.adjusted === 0
-        ? "No adjustments yet."
-        : `Adjusted ${result.adjusted} of ${result.tracked.length} pulls: ${result.closer} closer, ${result.further} further off. Lines run from first let go to lock in.`;
-    const ordered = [...result.tracked].sort((first, second) => first.time - second.time);
+    this.adjustmentsText.textContent = `Adjusted ${result.adjusted.length} of ${result.tracked.length} pulls: ${result.closer} closer, ${result.further} further off. Lines run from first let go to lock in.`;
+    const ordered = [...result.adjusted].sort((first, second) => first.time - second.time);
     const firstOff = (attempt) => (attempt.firstStopMillimetres - attempt.targetMillimetres) / unit.millimetres;
     drawDotChart(this.adjustmentsChart, {
-      label: "For every pull, how far off you were when you first let go and when you locked in",
+      label: "For every adjusted pull, how far off you were when you first let go and when you locked in",
       points: ordered.map((attempt, index) => ({
         x: index + 1,
         y: offIn(unit, attempt),
@@ -167,7 +166,7 @@ export class StatsView {
       xPadding: 0.6,
       xTicks: ordered.length <= 10 ? ordered.map((attempt, index) => index + 1) : [1, Math.round(ordered.length / 2), ordered.length],
       xFormat: (value) => `#${value}`,
-      xTitle: "Pull",
+      xTitle: "Adjusted pull",
       yTitle: `Off (${unit.id})`,
       yFormat: signedNumber,
       zeroLabel: "Spot on",

@@ -93,7 +93,7 @@ export function adjustments(attempts) {
   const closer = adjusted.filter(
     (attempt) => missMillimetres(attempt) < Math.abs(attempt.firstStopMillimetres - attempt.targetMillimetres),
   ).length;
-  return { tracked, adjusted: adjusted.length, closer, further: adjusted.length - closer };
+  return { tracked, adjusted, closer, further: adjusted.length - closer };
 }
 
 export function timedAttempts(attempts) {
