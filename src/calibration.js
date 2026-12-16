@@ -126,7 +126,7 @@ export class Calibration {
   }
 
   fineStep() {
-    return 0.5 / this.measuredMillimetres();
+    return 2 / this.measuredMillimetres();
   }
 
   selectObject(id) {
