@@ -281,22 +281,43 @@ main {
   position: absolute;
   top: calc(var(--drawing-inset) + var(--drawing-height) / 2);
   left: calc(var(--drawing-inset) + var(--drawing-width));
-  width: 1.75rem;
-  height: 1.75rem;
-  background: var(--primary-fill);
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  width: 2.25rem;
+  height: 2.25rem;
   transform: translate(-50%, -50%);
-  cursor: ew-resize;
+  cursor: grab;
   touch-action: none;
   transition: transform 150ms ease;
+}
+
+.calibration-handle.is-dragging {
+  cursor: grabbing;
+}
+
+.calibration-hand {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.calibration-hand-shape {
+  fill: var(--turquoise);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.calibration-hand-detail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-linecap: round;
 }
 
 .calibration-pad.is-measured-by-height .calibration-handle {
   top: calc(var(--drawing-inset) + var(--drawing-height));
   left: calc(var(--drawing-inset) + var(--drawing-height) / 2);
-  cursor: ns-resize;
 }
 
 .calibration-handle::before {
