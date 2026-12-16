@@ -167,6 +167,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  min-height: calc(2rem + 2 * var(--space-1) + 2px);
   margin-top: var(--space-3);
 }
 
@@ -184,7 +185,7 @@ main {
 .calibration-pad {
   --drawing-inset: 24px;
   position: relative;
-  height: max(10rem, calc(var(--drawing-height) + 64px));
+  height: max(10rem, calc(53.98px * var(--pixels-per-millimetre) + 64px));
   margin-top: var(--space-2);
   overflow: hidden;
   background: var(--surface);
@@ -393,8 +394,10 @@ main {
 }
 
 .calibration-readout {
+  min-height: 3em;
   margin-top: var(--space-2);
   font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 /* Game */
