@@ -3,7 +3,7 @@ import { assumedPixelsPerMillimetre } from "./units.js";
 const calibrationObjects = [
   {
     id: "card",
-    name: "Loyalty card",
+    name: "Any plastic card",
     shape: "card",
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
