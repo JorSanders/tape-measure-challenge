@@ -48,6 +48,7 @@ const calibrationObjects = [
     measuredSide: "short edge",
     widthMillimetres: 210,
     heightMillimetres: 50,
+    isHiddenOnSmallScreens: true,
   },
   {
     id: "ruler",
@@ -82,6 +83,11 @@ export class Calibration {
     this.bindEvents();
   }
 
+  isChoiceVisible(id) {
+    const label = this.picker.querySelector(`input[value="${id}"]`).closest("label");
+    return label.offsetParent !== null;
+  }
+
   open({ pixelsPerMillimetre, isAlreadyCalibrated, unit }) {
     this.pixelsPerMillimetre = pixelsPerMillimetre;
     this.hasAdjusted = isAlreadyCalibrated;
@@ -100,6 +106,7 @@ export class Calibration {
     for (const calibrationObject of calibrationObjects) {
       const label = document.createElement("label");
       label.className = "object-choice";
+      label.classList.toggle("is-hidden-on-small-screens", Boolean(calibrationObject.isHiddenOnSmallScreens));
       const input = document.createElement("input");
       input.type = "radio";
       input.name = "calibration-object";
@@ -137,6 +144,10 @@ export class Calibration {
 
     window.addEventListener("resize", () => {
       if (!this.root.hidden) {
+        if (!this.isChoiceVisible(this.calibrationObject.id)) {
+          this.selectObject("card");
+          return;
+        }
         this.updateLimits();
         this.render();
       }

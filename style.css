@@ -1217,6 +1217,10 @@ body.is-playing > .site-footer {
 }
 
 @media (max-width: 37.5rem) {
+  .object-choice.is-hidden-on-small-screens {
+    display: none;
+  }
+
   .calibration-pad {
     --drawing-inset: 20px;
     margin-inline: -1rem;
