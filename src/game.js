@@ -56,6 +56,11 @@ export class Game {
     this.startRound();
   }
 
+  convertedTarget(targetMillimetres) {
+    const nearest = Math.round(targetMillimetres / this.unit.millimetres);
+    return Math.min(this.largestTarget(), Math.max(this.unit.minimumTarget, nearest));
+  }
+
   largestTarget() {
     const fits = Math.floor(this.tape.maximumMillimetres / this.unit.millimetres - 0.3);
     return Math.min(this.unit.maximumTarget, fits);
@@ -82,9 +87,10 @@ export class Game {
       return;
     }
     if (this.state === "pulling" || this.state === "too-narrow") {
+      const targetMillimetres = this.target === null ? null : this.target * this.unit.millimetres;
       this.unit = unit;
       this.tape.configure({ pixelsPerMillimetre: this.pixelsPerMillimetre, unit });
-      this.startRound();
+      this.startRound({ targetMillimetres });
       return;
     }
     this.pendingUnit = unit;
@@ -94,7 +100,7 @@ export class Game {
     this.attemptLabel.textContent = `Pull ${attempts.length + 1}`;
   }
 
-  startRound() {
+  startRound({ targetMillimetres = null } = {}) {
     if (this.pendingUnit) {
       this.unit = this.pendingUnit;
       this.pendingUnit = null;
@@ -114,7 +120,7 @@ export class Game {
       return;
     }
 
-    this.target = this.chooseTarget();
+    this.target = targetMillimetres === null ? this.chooseTarget() : this.convertedTarget(targetMillimetres);
     this.targetText.textContent = this.unit.formatTarget(this.target);
     this.prompt.classList.remove("is-entering");
     void this.prompt.offsetWidth;
