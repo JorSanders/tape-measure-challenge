@@ -3,7 +3,7 @@ import { assumedPixelsPerMillimetre } from "./units.js";
 const calibrationObjects = [
   {
     id: "card",
-    name: "Bank card",
+    name: "Loyalty card",
     shape: "card",
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
@@ -156,12 +156,12 @@ export class Calibration {
 
   drawingParts(calibrationObject) {
     if (calibrationObject.shape === "card") {
-      const chip = document.createElement("span");
-      chip.className = "card-chip";
-      const number = document.createElement("span");
-      number.className = "card-number";
-      number.textContent = "1234 5678 9012 3456";
-      return [chip, number];
+      const label = document.createElement("span");
+      label.className = "card-label";
+      label.textContent = "Loyalty card";
+      const barcode = document.createElement("span");
+      barcode.className = "card-barcode";
+      return [label, barcode];
     }
     if (calibrationObject.shape === "ruler") {
       const canvas = document.createElement("canvas");

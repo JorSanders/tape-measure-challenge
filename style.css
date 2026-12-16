@@ -181,47 +181,47 @@ main {
 .calibration-card {
   border-radius: calc(3.18px * var(--pixels-per-millimetre));
   background:
-    radial-gradient(120% 90% at 85% 10%, rgba(255, 255, 255, 0.16), transparent 55%),
-    linear-gradient(135deg, #34557a, #1e3350 55%, #142339);
+    radial-gradient(120% 90% at 85% 10%, rgba(255, 255, 255, 0.18), transparent 55%),
+    linear-gradient(135deg, #4f9a6e, #2f7350 55%, #235a3e);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.25),
     0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
-.card-chip {
+.card-label {
   position: absolute;
-  top: 36%;
-  left: 11%;
-  width: 13.5%;
-  height: 17%;
-  border-radius: 18%;
-  background: linear-gradient(135deg, #f2dc9b, #c9a24a 55%, #a7822d);
-  box-shadow: inset 0 0 0 1px rgba(90, 60, 0, 0.35);
-}
-
-.card-number {
-  position: absolute;
-  bottom: 17%;
-  left: 9%;
-  font-family: var(--font-mono);
-  font-size: calc(3.4px * var(--pixels-per-millimetre));
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.8);
+  top: 12%;
+  left: 8%;
+  font-weight: 700;
+  font-size: calc(4.2px * var(--pixels-per-millimetre));
+  color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
 }
 
-.calibration-card.is-upright .card-chip {
-  top: 11%;
-  left: 47%;
-  width: 17%;
-  height: 13.5%;
+.card-barcode {
+  position: absolute;
+  bottom: 12%;
+  left: 8%;
+  width: 46%;
+  height: 22%;
+  border: calc(1px * var(--pixels-per-millimetre)) solid #f7f7f2;
+  border-radius: calc(0.8px * var(--pixels-per-millimetre));
+  background: repeating-linear-gradient(90deg, #1d1d1d 0 2px, #f7f7f2 2px 4px, #1d1d1d 4px 5px, #f7f7f2 5px 8px);
 }
 
-.calibration-card.is-upright .card-number {
-  top: 9%;
-  bottom: auto;
-  left: 17%;
+.calibration-card.is-upright .card-label {
+  top: 8%;
+  left: 12%;
   writing-mode: vertical-rl;
+}
+
+.calibration-card.is-upright .card-barcode {
+  bottom: 8%;
+  left: auto;
+  right: 12%;
+  width: 22%;
+  height: 46%;
+  background: repeating-linear-gradient(0deg, #1d1d1d 0 2px, #f7f7f2 2px 4px, #1d1d1d 4px 5px, #f7f7f2 5px 8px);
 }
 
 .calibration-coin {
