@@ -91,7 +91,7 @@ export class Game {
   }
 
   updateBar(attempts) {
-    this.attemptLabel.textContent = `Attempt ${attempts.length + 1}`;
+    this.attemptLabel.textContent = `Pull ${attempts.length + 1}`;
   }
 
   startRound() {
@@ -195,7 +195,7 @@ export class Game {
 
     this.resultBadge.hidden = previousBest === null || error >= previousBest;
     this.result.hidden = false;
-    this.attemptLabel.textContent = `Attempt ${attempts.length}`;
+    this.attemptLabel.textContent = `Pull ${attempts.length}`;
 
     this.state = "revealed";
     this.tape.showAction("Go again");

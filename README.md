@@ -13,10 +13,10 @@ Live at **https://tape.jor.dev/**
    - a ruler, matching 0 to 10 cm
    - drag the handle, use the slider or the plus and minus buttons until the drawing matches the real thing
    - you can't play until you've calibrated, because a game on the wrong scale is just frustrating. The result is saved in your browser, so you only do this once per browser.
-2. It never ends. Each attempt names a length in whole centimetres or inches, sized so it fits on your screen.
+2. It never ends. Each pull names a length in whole centimetres or inches, sized so it fits on your screen.
 3. Like in the TikToks, the tape is held at the bottom of the screen and you pull the hook up. You can grab the hook, the tape or the housing just below it. You only see the blank back of the tape while pulling. The game fills the whole first screen with the text on the left and the tape on the right, and the jor.dev header, intro and stats come after it.
-4. When you let go, a Lock in button shows up right next to the hook. It flips the tape over, drops a line where you should have stopped, and shows how far off you were right next to the tip of the tape, rounded to half a centimetre (or a quarter inch). Spot on is perfect, half a centimetre off is great and within a centimetre is close (a quarter and half an inch in inches). Go again appears in the same spot. Beat your best attempt and you get a badge for it. From your third attempt a See your stats link shows up under Go again. Your stats sit right below the game and update after every attempt.
-5. Stats, saved only in your browser and counted per unit, so inches don't mix with centimetres. They show from your first attempt: a dot chart of what I asked versus what you pulled, your totals for Perfect, Great, Close and Further off, whether moving the tape after letting go helps (once you have done that 3 times), and whether quick or careful pulls do better. You can delete them all.
+4. When you let go, a Lock in button shows up right next to the hook. It flips the tape over, drops a line where you should have stopped, and shows how far off you were right next to the tip of the tape, rounded to half a centimetre (or a quarter inch). Spot on is perfect, half a centimetre off is great and within a centimetre is close (a quarter and half an inch in inches). Go again appears in the same spot. Beat your best pull and you get a badge for it. From your third pull a See your stats link shows up under Go again. Your stats sit right below the game and update after every pull.
+5. Stats, saved only in your browser and counted per unit, so inches don't mix with centimetres. They show from your first pull: a dot chart of what I asked versus what you pulled, your totals for Perfect, Great, Close and Further off, whether moving the tape after letting go helps (once you have done that 3 times), and whether quick or careful pulls do better. You can delete them all.
 6. Centimetres or inches, switchable right next to the target. The first time it guesses from your time zone: inches in the US, Liberia and Myanmar, centimetres everywhere else. The inch tape has sixteenths, red boxes every 16 inches and foot markers, like a real one.
 7. Keyboard works too: focus the hook, arrow keys move 1 mm (shift for 10 mm), enter locks it in.
 
@@ -43,7 +43,7 @@ src/main.js         entry module, switches between calibration and the game
 src/calibration.js  the calibration objects and the resize controls
 src/tape.js         the tape measure: housing, dragging, markings, flip and retract
 src/game.js         endless rounds, ratings and the personal best badge
-src/stats.js        saving attempts and the numbers behind the stats
+src/stats.js        saving pulls and the numbers behind the stats
 src/charts.js       the SVG charts with their tooltips
 src/stats-view.js   the stats cards under the game
 src/units.js        centimetres and inches, saved settings

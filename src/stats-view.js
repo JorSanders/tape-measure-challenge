@@ -116,7 +116,7 @@ export class StatsView {
       this.empty.textContent =
         allAttempts.length === 0
           ? "Nothing yet. Pull a tape first."
-          : `No attempts in ${unitNamePlural(unit)} yet.`;
+          : `No pulls in ${unitNamePlural(unit)} yet.`;
       return;
     }
     drawScatterChart(this.scatterChart, attempts, unit);
@@ -206,7 +206,7 @@ export class StatsView {
   }
 
   clear() {
-    const confirmed = window.confirm("Delete all your attempts? This can't be undone.");
+    const confirmed = window.confirm("Delete all your pulls? This can't be undone.");
     if (!confirmed) {
       return;
     }
