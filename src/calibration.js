@@ -142,6 +142,17 @@ export class Calibration {
       handle.addEventListener("pointercancel", (event) => this.endDrag(event));
     }
 
+    const redrawRulerInNewColors = () => {
+      if (!this.root.hidden && this.calibrationObject.shape === "ruler") {
+        this.render();
+      }
+    };
+    new MutationObserver(redrawRulerInNewColors).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawRulerInNewColors);
+
     window.addEventListener("resize", () => {
       if (!this.root.hidden) {
         if (!this.isChoiceVisible(this.calibrationObject.id)) {
