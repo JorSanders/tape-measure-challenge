@@ -64,13 +64,13 @@ export class Calibration {
     this.picker = root.querySelector("#calibration-objects");
     this.pad = root.querySelector("#calibration-pad");
     this.drawing = root.querySelector("#calibration-drawing");
-    this.handle = root.querySelector("#calibration-handle");
+    this.handles = root.querySelectorAll(".calibration-handle");
     this.sizeInput = root.querySelector("#calibration-size");
     this.readout = root.querySelector("#calibration-readout");
     this.realSize = root.querySelector("#calibration-real-size");
     this.pixelsPerMillimetre = assumedPixelsPerMillimetre;
     this.calibrationObject = calibrationObjects[0];
-    this.activePointerId = null;
+    this.drag = null;
 
     this.buildPicker();
     this.bindEvents();
@@ -114,10 +114,12 @@ export class Calibration {
       this.onDone(this.pixelsPerMillimetre);
     });
 
-    this.handle.addEventListener("pointerdown", (event) => this.startDrag(event));
-    this.handle.addEventListener("pointermove", (event) => this.moveDrag(event));
-    this.handle.addEventListener("pointerup", (event) => this.endDrag(event));
-    this.handle.addEventListener("pointercancel", (event) => this.endDrag(event));
+    for (const handle of this.handles) {
+      handle.addEventListener("pointerdown", (event) => this.startDrag(event, handle));
+      handle.addEventListener("pointermove", (event) => this.moveDrag(event));
+      handle.addEventListener("pointerup", (event) => this.endDrag(event));
+      handle.addEventListener("pointercancel", (event) => this.endDrag(event));
+    }
 
     window.addEventListener("resize", () => {
       if (!this.root.hidden) {
@@ -236,7 +238,7 @@ export class Calibration {
     if (!this.hasAdjusted && this.calibrationObject.isMeasuredByHeight) {
       this.readout.textContent = "Hold your card against the left edge and match the height. The rest can run off the screen.";
     } else if (!this.hasAdjusted) {
-      this.readout.textContent = "Drag the handle or the slider until it matches.";
+      this.readout.textContent = "Hold the real object against the drawing to compare.";
     } else if (atLimit) {
       this.readout.textContent = "That's as big as it goes on this screen. If it still doesn't match, pick something smaller.";
     } else {
@@ -272,26 +274,36 @@ export class Calibration {
     }
   }
 
-  startDrag(event) {
-    this.activePointerId = event.pointerId;
-    this.handle.setPointerCapture(event.pointerId);
-    this.handle.classList.add("is-dragging");
+  startDrag(event, handle) {
+    const side = handle.dataset.side;
+    const isHorizontal = side === "left" || side === "right";
+    this.drag = {
+      pointerId: event.pointerId,
+      handle,
+      isHorizontal,
+      outwardDirection: side === "right" || side === "bottom" ? 1 : -1,
+      startPosition: isHorizontal ? event.clientX : event.clientY,
+      startPixelsPerMillimetre: this.pixelsPerMillimetre,
+      draggedSideMillimetres: isHorizontal ? this.calibrationObject.widthMillimetres : this.calibrationObject.heightMillimetres,
+    };
+    handle.setPointerCapture(event.pointerId);
+    handle.classList.add("is-dragging");
   }
 
   moveDrag(event) {
-    if (event.pointerId !== this.activePointerId) {
+    if (!this.drag || event.pointerId !== this.drag.pointerId) {
       return;
     }
-    const drawingBox = this.drawing.getBoundingClientRect();
-    const size = this.calibrationObject.isMeasuredByHeight ? event.clientY - drawingBox.top : event.clientX - drawingBox.left;
-    this.adjust(size / this.measuredMillimetres());
+    const position = this.drag.isHorizontal ? event.clientX : event.clientY;
+    const grownPixels = (position - this.drag.startPosition) * this.drag.outwardDirection;
+    this.adjust(this.drag.startPixelsPerMillimetre + grownPixels / this.drag.draggedSideMillimetres);
   }
 
   endDrag(event) {
-    if (event.pointerId !== this.activePointerId) {
+    if (!this.drag || event.pointerId !== this.drag.pointerId) {
       return;
     }
-    this.activePointerId = null;
-    this.handle.classList.remove("is-dragging");
+    this.drag.handle.classList.remove("is-dragging");
+    this.drag = null;
   }
 }
