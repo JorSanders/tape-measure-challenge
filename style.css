@@ -57,7 +57,7 @@ main {
   padding: var(--space-1);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
 }
 
 .segmented button {
@@ -69,7 +69,7 @@ main {
   color: var(--text-muted);
   background: none;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -131,7 +131,7 @@ main {
   font-weight: 600;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
@@ -1141,7 +1141,7 @@ body.is-playing > .site-footer {
   text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   transition: opacity 300ms ease 200ms;
 }
