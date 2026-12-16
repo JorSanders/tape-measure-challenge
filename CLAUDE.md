@@ -21,6 +21,7 @@
 
 - Frameworkless and buildless: plain HTML, CSS and JavaScript ES modules. No bundler, transpiler, preprocessor, framework or TypeScript. The repository is what GitHub Pages serves, from `main`, root folder.
 - Dev scripts with devDependencies are fine for generating data or assets. Commit their output. The site must work without running them.
+- Every site runs locally with `npm run dev`, a `package.json` script that serves it on the project's own port. Ports count up from 6700: a new project takes the next number after the highest one in the port list in the conventions README. The port is only for local, GitHub Pages serves everything on 443.
 - Runtime libraries are vendored in `vendor/` with their license. No npm runtime dependencies, no CDN script tags. Fonts are self hosted in `fonts/`.
 - Relative `./` paths everywhere except canonical, Open Graph and sitemap URLs.
 - Styling comes from the jor.dev brand: `tokens.css`, `base.css`, Montserrat for text, Space Mono for code and the logo, light and dark mode following the system. Content specific colors may stay.
@@ -37,5 +38,5 @@
 - The tape markings are drawn on a canvas anchored to the hook end, because 0 is at the hook on a real tape. Measured length is from the housing nose to the outer face of the hook.
 - The tape housing, hook and blade are drawn with inline SVG and CSS, no images. The tape yellow and the red on the tape are content colors and stay the same in dark mode. The red target marker on the stage gets a lighter red in dark mode for contrast.
 - The tape always pulls up: `.stage-track` is a horizontal layout rotated -90 degrees by `TapeMeasure.layout()`, with the housing at the bottom right, so tape code works in track coordinates. Only the pointer axis, the action button and some labels know about the rotation. `layout()` also sets `--tape-column` on the game screen so `.game-panel` (game bar, prompt, result) sits to the left of the tape. The bank card in calibration is drawn upright below 37.5rem.
-- Run locally on port 8765 (`python3 -m http.server 8765`), so it doesn't collide with the projects on 8000, 5173 and 6767.
 - `brand/` holds the jor.dev tokens, base styles, fonts and logo. Do not edit it, it is copied in from the brand.
+- Runs locally on port 6703 with `npm run dev`.

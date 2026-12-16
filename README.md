@@ -29,10 +29,10 @@ CSS has a `cm` unit, but it isn't a real centimetre. CSS defines 1 inch as 96 pi
 ## Run locally
 
 ```sh
-python3 -m http.server 8765
+npm run dev
 ```
 
-Then open http://localhost:8765.
+Then open http://localhost:6703.
 
 To fill the stats with fake pulls, run `seed()` in the browser console (or `seed(100)` for more). They are added in the unit you are playing in, and Delete all stats removes them again.
 
