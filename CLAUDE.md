@@ -38,6 +38,7 @@
 
 - The tape measure challenge from TikTok as a browser game, live at https://tape.jor.dev/. No backend, nothing leaves the browser.
 - Lengths are real millimetres, converted with the pixels per millimetre from calibration (`src/calibration.js`), saved in localStorage. Never use CSS `cm` or `in` units for anything that has to be a real size.
+- The calibration card is always drawn horizontally and measured by its height, so it may run off the right edge on small screens. Other objects are measured by their width.
 - The tape markings are drawn on a canvas anchored to the hook end, because 0 is at the hook on a real tape. Measured length is from the housing nose to the outer face of the hook.
 - The tape housing, hook and blade are drawn with inline SVG and CSS, no images. The tape yellow and the red on the tape are content colors and stay the same in dark mode. The red target marker on the stage gets a lighter red in dark mode for contrast.
 - The tape always pulls up: `.stage-track` is a horizontal layout rotated -90 degrees by `TapeMeasure.layout()`, with the housing at the bottom right, so tape code works in track coordinates. Only the pointer axis, the action button and some labels know about the rotation. `layout()` also sets `--tape-column` on the game screen so `.game-panel` (game bar, prompt, result) sits to the left of the tape.
