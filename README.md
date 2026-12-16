@@ -11,8 +11,8 @@ Live at **https://tape.jor.dev/**
    - a €2 coin (25.75 mm), a €1 coin (23.25 mm) or a US quarter (24.26 mm)
    - the short edge of an A4 sheet (210 mm)
    - a ruler, matching 0 to 10 cm
-   - drag the handle, use the slider or the plus and minus buttons until the drawing matches the real thing
-   - you can't play until you've calibrated, because a game on the wrong scale is just frustrating. The result is saved in your browser, so you only do this once per browser.
+   - drag the handle, use the slider or the plus and minus buttons until the drawing matches the real thing. On a phone the card stands upright and the drawing area runs edge to edge, so it can get as big as a real card.
+   - the calibration screen always comes first, because a game on the wrong scale is just frustrating. It starts from a guess based on your kind of device (phone, tablet, Mac or other computer), and the result is saved in your browser, so you only do this once per browser.
 2. It never ends. Each pull names a length in whole centimetres or inches, sized so it fits on your screen.
 3. Like in the TikToks, the tape is held at the bottom of the screen and you pull the hook up. You can grab the hook, the tape or the housing just below it. You only see the blank back of the tape while pulling. The game fills the whole first screen with the text on the left and the tape on the right, and the jor.dev header, intro and stats come after it.
 4. When you let go, a Lock in button shows up right next to the hook. It flips the tape over, drops a line where you should have stopped, and shows how far off you were right next to the tip of the tape, rounded to half a centimetre (or a quarter inch). Spot on is perfect, half a centimetre off is great and within a centimetre is close (a quarter and half an inch in inches). Go again appears in the same spot. Beat your best pull and you get a badge for it. From your third pull a See your stats link shows up under Go again. Your stats sit right below the game and update after every pull.

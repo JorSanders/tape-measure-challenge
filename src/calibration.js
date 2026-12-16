@@ -48,8 +48,6 @@ const calibrationObjects = [
   },
 ];
 
-const padInset = 24;
-
 export class Calibration {
   constructor(root, { onDone }) {
     this.root = root;
@@ -180,7 +178,8 @@ export class Calibration {
   }
 
   updateLimits() {
-    const availableWidth = this.pad.clientWidth - padInset * 2;
+    const handleRoom = 16;
+    const availableWidth = this.pad.clientWidth - this.drawing.offsetLeft - handleRoom;
     const largestFit = availableWidth / this.drawnSize().widthMillimetres;
     this.maximumPixelsPerMillimetre = Math.max(2, Math.min(12, largestFit));
     this.minimumPixelsPerMillimetre = 1.5;
