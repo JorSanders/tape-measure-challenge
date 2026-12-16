@@ -161,6 +161,11 @@ main {
   outline-offset: 2px;
 }
 
+.calibration-real-size {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
 .calibration-pad {
   --drawing-inset: 24px;
   position: relative;

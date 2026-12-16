@@ -5,6 +5,7 @@ const calibrationObjects = [
     id: "card",
     name: "Any plastic card",
     shape: "card",
+    measuredSide: "height",
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
     isMeasuredByHeight: true,
@@ -13,6 +14,7 @@ const calibrationObjects = [
     id: "euro-2",
     name: "€2 coin",
     shape: "coin",
+    measuredSide: "diameter",
     widthMillimetres: 25.75,
     heightMillimetres: 25.75,
     metal: "euro-2",
@@ -21,6 +23,7 @@ const calibrationObjects = [
     id: "euro-1",
     name: "€1 coin",
     shape: "coin",
+    measuredSide: "diameter",
     widthMillimetres: 23.25,
     heightMillimetres: 23.25,
     metal: "euro-1",
@@ -29,6 +32,7 @@ const calibrationObjects = [
     id: "quarter",
     name: "US quarter",
     shape: "coin",
+    measuredSide: "diameter",
     widthMillimetres: 24.26,
     heightMillimetres: 24.26,
     metal: "quarter",
@@ -37,6 +41,7 @@ const calibrationObjects = [
     id: "a4",
     name: "A4 paper",
     shape: "paper",
+    measuredSide: "short edge",
     widthMillimetres: 210,
     heightMillimetres: 50,
   },
@@ -44,6 +49,7 @@ const calibrationObjects = [
     id: "ruler",
     name: "A ruler",
     shape: "ruler",
+    measuredSide: "length",
     widthMillimetres: 100,
     heightMillimetres: 14,
   },
@@ -61,6 +67,7 @@ export class Calibration {
     this.handle = root.querySelector("#calibration-handle");
     this.sizeInput = root.querySelector("#calibration-size");
     this.readout = root.querySelector("#calibration-readout");
+    this.realSize = root.querySelector("#calibration-real-size");
     this.pixelsPerMillimetre = assumedPixelsPerMillimetre;
     this.calibrationObject = calibrationObjects[0];
     this.activePointerId = null;
@@ -125,6 +132,11 @@ export class Calibration {
     return isMeasuredByHeight ? heightMillimetres : widthMillimetres;
   }
 
+  realSizeText() {
+    const centimetres = Number((this.measuredMillimetres() / 10).toFixed(2));
+    return `Real ${this.calibrationObject.measuredSide}: ${centimetres} cm`;
+  }
+
   fineStep() {
     return 2 / this.measuredMillimetres();
   }
@@ -137,6 +149,7 @@ export class Calibration {
     this.calibrationObject = found;
     const radio = this.picker.querySelector(`input[value="${id}"]`);
     radio.checked = true;
+    this.realSize.textContent = this.realSizeText();
     this.drawing.className = `calibration-drawing calibration-${found.shape}`;
     if (found.metal) {
       this.drawing.dataset.metal = found.metal;
