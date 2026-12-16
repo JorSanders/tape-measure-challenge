@@ -17,6 +17,7 @@ export function guessPixelsPerMillimetre() {
 
 const pixelsPerMillimetreKey = "tape-measure-challenge.pixels-per-millimetre";
 const unitKey = "tape-measure-challenge.unit";
+const calibratedScreenKey = "tape-measure-challenge.calibrated-screen";
 
 const quarterSymbols = ["", "¼", "½", "¾"];
 
@@ -111,6 +112,27 @@ export function loadPixelsPerMillimetre() {
 
 export function savePixelsPerMillimetre(pixelsPerMillimetre) {
   writeStorage(pixelsPerMillimetreKey, String(pixelsPerMillimetre));
+}
+
+export function loadCalibratedScreen() {
+  const stored = readStorage(calibratedScreenKey);
+  if (!stored) {
+    return null;
+  }
+  try {
+    const { devicePixelRatio, longestSide, shortestSide } = JSON.parse(stored);
+    if (![devicePixelRatio, longestSide, shortestSide].every(Number.isFinite)) {
+      return null;
+    }
+    return { devicePixelRatio, longestSide, shortestSide };
+  } catch (error) {
+    console.warn("Could not read the calibrated screen from storage", error);
+    return null;
+  }
+}
+
+export function saveCalibratedScreen(screen) {
+  writeStorage(calibratedScreenKey, JSON.stringify(screen));
 }
 
 export function loadUnit() {

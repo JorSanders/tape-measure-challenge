@@ -1,12 +1,15 @@
 import { Calibration } from "./calibration.js";
 import { Game } from "./game.js";
+import { currentScreen, isSameScreen, watchScreen } from "./screen-watch.js";
 import { seedAttempts } from "./seed.js";
 import { StatsView } from "./stats-view.js";
 import {
   assumedPixelsPerMillimetre,
   guessPixelsPerMillimetre,
+  loadCalibratedScreen,
   loadPixelsPerMillimetre,
   loadUnit,
+  saveCalibratedScreen,
   savePixelsPerMillimetre,
   saveUnit,
   units,
@@ -21,6 +24,7 @@ const screens = {
 const statsSection = document.querySelector("#stats-section");
 const unitButtons = document.querySelectorAll("[data-unit]");
 const calibrationStatus = document.querySelector("#calibration-status");
+const screenNotice = document.querySelector("#screen-notice");
 
 let pixelsPerMillimetre = loadPixelsPerMillimetre();
 let unit = loadUnit();
@@ -47,6 +51,16 @@ function updateUnitButtons() {
   }
 }
 
+function updateScreenNotice() {
+  screenNotice.hidden = calibratedScreen === null || isSameScreen(calibratedScreen, currentScreen());
+}
+
+function rememberScreen() {
+  calibratedScreen = currentScreen();
+  saveCalibratedScreen(calibratedScreen);
+  updateScreenNotice();
+}
+
 function startGame() {
   showScreen("game");
   game.start({ pixelsPerMillimetre, unit });
@@ -56,6 +70,7 @@ function startGame() {
 function finishCalibration(newPixelsPerMillimetre) {
   pixelsPerMillimetre = newPixelsPerMillimetre;
   savePixelsPerMillimetre(pixelsPerMillimetre);
+  rememberScreen();
   updateCalibrationStatus();
   startGame();
 }
@@ -98,12 +113,21 @@ for (const button of unitButtons) {
 }
 
 document.querySelector("#recalibrate-button").addEventListener("click", openCalibration);
+document.querySelector("#screen-notice-recalibrate").addEventListener("click", openCalibration);
+document.querySelector("#screen-notice-dismiss").addEventListener("click", rememberScreen);
 
 const skippedCalibrationEarlier =
   pixelsPerMillimetre !== null && Math.abs(pixelsPerMillimetre - assumedPixelsPerMillimetre) < 0.0001;
 if (skippedCalibrationEarlier) {
   pixelsPerMillimetre = null;
 }
+
+let calibratedScreen = loadCalibratedScreen();
+if (pixelsPerMillimetre !== null && calibratedScreen === null) {
+  rememberScreen();
+}
+watchScreen(updateScreenNotice);
+updateScreenNotice();
 
 updateUnitButtons();
 updateCalibrationStatus();
