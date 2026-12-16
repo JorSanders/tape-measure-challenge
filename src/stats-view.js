@@ -37,11 +37,6 @@ function signedNumber(value) {
   return `${rounded > 0 ? "+" : "−"}${Math.abs(rounded)}`;
 }
 
-function usuallyOff(unit, value) {
-  const rounded = unit.round(value);
-  return rounded === 0 ? "spot on" : `${unit.format(rounded)} off`;
-}
-
 function unitNamePlural(unit) {
   return unit.id === "cm" ? "centimetres" : "inches";
 }
@@ -139,10 +134,10 @@ export class StatsView {
     const enough = result.adjusted.length >= minimumAdjustedPulls;
     this.adjustmentsChart.hidden = !enough;
     if (!enough) {
-      this.adjustmentsText.textContent = `Shows up after ${minimumAdjustedPulls} pulls where you move the tape after letting go. So far: ${result.adjusted.length}.`;
+      this.adjustmentsText.textContent = `The graph shows up once you have done ${minimumAdjustedPulls} pulls where you adjusted the tape after first letting go and before locking in.`;
       return;
     }
-    this.adjustmentsText.textContent = `Adjusted ${result.adjusted.length} of ${result.tracked.length} pulls: ${result.closer} closer, ${result.further} further off. Lines run from first let go to lock in.`;
+    this.adjustmentsText.textContent = `Adjusted ${result.adjusted.length} of ${result.tracked.length} pulls: ${result.closer} closer, ${result.further} further off. Lines show your adjustment, the dot is the result after adjusting.`;
     const ordered = [...result.adjusted].sort((first, second) => first.time - second.time);
     const firstOff = (attempt) => (attempt.firstStopMillimetres - attempt.targetMillimetres) / unit.millimetres;
     drawDotChart(this.adjustmentsChart, {
@@ -180,14 +175,9 @@ export class StatsView {
       return;
     }
     const secondsOf = (attempt) => attempt.durationMilliseconds / 1000;
-    const typicalMiss = (group) => median(group.map((attempt) => Math.abs(offIn(unit, attempt))));
-    const split = median(timed.map(secondsOf));
-    const quick = timed.filter((attempt) => secondsOf(attempt) <= split);
-    const careful = timed.filter((attempt) => secondsOf(attempt) > split);
-    this.speedText.textContent =
-      careful.length === 0
-        ? `About ${split.toFixed(1)} s per pull.`
-        : `Under ${split.toFixed(1)} s: usually ${usuallyOff(unit, typicalMiss(quick))}. Slower: ${usuallyOff(unit, typicalMiss(careful))}.`;
+    const seconds = timed.map(secondsOf);
+    const average = seconds.reduce((total, value) => total + value, 0) / seconds.length;
+    this.speedText.textContent = `Average ${average.toFixed(1)} s, median ${median(seconds).toFixed(1)} s.`;
     drawDotChart(this.speedChart, {
       label: "How long each pull took against how far off it was",
       points: timed.map((attempt) => ({
