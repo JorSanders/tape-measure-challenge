@@ -34,6 +34,8 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765.
 
+To fill the stats with fake pulls, run `seed()` in the browser console (or `seed(100)` for more). They are added in the unit you are playing in, and Delete all stats removes them again.
+
 ## Files
 
 ```
@@ -44,6 +46,7 @@ src/calibration.js  the calibration objects and the resize controls
 src/tape.js         the tape measure: housing, dragging, markings, flip and retract
 src/game.js         endless rounds, ratings and the personal best badge
 src/stats.js        saving pulls and the numbers behind the stats
+src/seed.js         the seed() console helper that adds fake pulls for the charts
 src/charts.js       the SVG charts with their tooltips
 src/stats-view.js   the stats cards under the game
 src/units.js        centimetres and inches, saved settings

@@ -1,5 +1,6 @@
 import { Calibration } from "./calibration.js";
 import { Game } from "./game.js";
+import { seedAttempts } from "./seed.js";
 import { StatsView } from "./stats-view.js";
 import {
   assumedPixelsPerMillimetre,
@@ -70,6 +71,15 @@ function openCalibration() {
 const calibration = new Calibration(screens.calibration, { onDone: finishCalibration });
 const game = new Game({ gameScreen: screens.game, onAttemptSaved: () => statsView.render(unit) });
 const statsView = new StatsView(statsSection, { onCleared: () => game.refreshAfterStatsChange() });
+
+window.seed = (count = 40) => {
+  if (!seedAttempts(unit, count)) {
+    return "Couldn't save the seeded pulls, your browser blocked storage.";
+  }
+  statsView.render(unit);
+  game.refreshAfterStatsChange();
+  return `Added ${count} fake pulls in ${unit.id}. Delete all stats to remove them.`;
+};
 
 for (const button of unitButtons) {
   button.addEventListener("click", () => {

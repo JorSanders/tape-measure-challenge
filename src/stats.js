@@ -51,6 +51,10 @@ export function saveAttempt(attempt) {
   return attempts;
 }
 
+export function saveAttempts(attempts) {
+  return writeAttempts(attempts.slice(-maximumStoredAttempts));
+}
+
 export function clearAttempts() {
   return writeAttempts([]);
 }
