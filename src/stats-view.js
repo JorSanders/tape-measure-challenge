@@ -169,7 +169,6 @@ export class StatsView {
       xTitle: "Adjusted pull",
       yTitle: `Off (${unit.id})`,
       yFormat: signedNumber,
-      zeroLabel: "Spot on",
     });
   }
 
@@ -201,7 +200,6 @@ export class StatsView {
       xTitle: "Seconds to lock in",
       yTitle: `Off (${unit.id})`,
       yFormat: signedNumber,
-      zeroLabel: "Spot on",
     });
   }
 

@@ -1406,12 +1406,6 @@ body.is-playing > .site-footer {
   stroke-dasharray: 6 4;
 }
 
-.chart-reference-label {
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--text-muted);
-}
-
 .chart-overlay {
   fill: transparent;
 }

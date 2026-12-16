@@ -152,8 +152,6 @@ export function drawScatterChart(container, attempts, unit) {
   yTitle.textContent = `Pulled (${unit.id})`;
 
   createSvgElement("line", { x1: xFor(0), y1: yFor(0), x2: xFor(maximum), y2: yFor(maximum), class: "chart-reference" }, svg);
-  const referenceLabel = createSvgElement("text", { x: xFor(maximum) - 4, y: yFor(maximum) + 14, class: "chart-reference-label", "text-anchor": "end" }, svg);
-  referenceLabel.textContent = "Spot on";
 
   const dots = createSvgElement("g", {}, svg);
   const differences = attempts.map((attempt) => differenceIn(unit, attempt));
@@ -233,7 +231,7 @@ function rangeTicks({ low, high, step }) {
 }
 
 export function drawDotChart(container, options) {
-  const { label, points, segments = [], xTitle, yTitle, xFormat = String, yFormat = String, zeroLabel = null } = options;
+  const { label, points, segments = [], xTitle, yTitle, xFormat = String, yFormat = String } = options;
   const height = options.height ?? 260;
   const { svg, tooltip, width } = prepareContainer(container, height);
   const plot = { left: 48, right: width - 16, top: 32, bottom: height - 40 };
@@ -267,10 +265,8 @@ export function drawDotChart(container, options) {
     const title = createSvgElement("text", { x: plot.left - 40, y: plot.top - 16, class: "chart-axis-title" }, grid);
     title.textContent = yTitle;
   }
-  if (zeroLabel !== null && yRange.low < 0 && yRange.high > 0) {
+  if (yRange.low < 0 && yRange.high > 0) {
     createSvgElement("line", { x1: plot.left, x2: plot.right, y1: yFor(0), y2: yFor(0), class: "chart-reference" }, svg);
-    const text = createSvgElement("text", { x: plot.right - 4, y: yFor(0) - 6, class: "chart-reference-label", "text-anchor": "end" }, svg);
-    text.textContent = zeroLabel;
   }
 
   const lines = createSvgElement("g", {}, svg);
