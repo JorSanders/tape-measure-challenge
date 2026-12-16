@@ -67,14 +67,13 @@
       </header>
 
       <section class="screen" id="calibration-screen" aria-labelledby="calibration-heading" hidden>
-        <h2 id="calibration-heading">First, how big is your screen?</h2>
-        <p class="muted">Your browser has no idea how big a real centimetre is on your screen. So grab something with a known size, hold it flat against the screen and resize the drawing until it matches.</p>
+        <h2 id="calibration-heading">Calibrate screen to get started</h2>
+        <p class="muted">In order to get accurate measurements we need to calibrate how big pixels are on your screen. Best way I could think of is to use something with a known size. Select one of the following objects you have nearby.</p>
 
         <fieldset class="object-picker">
-          <legend>What do you have nearby?</legend>
+          <legend class="visually-hidden">Object to calibrate with</legend>
           <div class="object-choices" id="calibration-objects"></div>
         </fieldset>
-        <p class="calibration-detail" id="calibration-detail"></p>
 
         <div class="calibration-pad" id="calibration-pad">
           <div class="calibration-drawing" id="calibration-drawing"></div>
@@ -92,7 +91,7 @@
         <p class="calibration-readout muted" id="calibration-readout" aria-live="polite"></p>
 
         <div class="actions">
-          <button type="button" class="button" id="calibration-done" disabled>It matches, let's play</button>
+          <button type="button" class="button button-secondary" id="calibration-done">It matches, let's play</button>
         </div>
       </section>
 

@@ -4,7 +4,6 @@ const calibrationObjects = [
   {
     id: "card",
     name: "Bank card",
-    detail: "Any bank, credit or ID card works, they are all 85.6 by 53.98 mm. Line up the top left corner and resize until the drawing hides behind your card.",
     shape: "card",
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
@@ -12,7 +11,6 @@ const calibrationObjects = [
   {
     id: "euro-2",
     name: "€2 coin",
-    detail: "25.75 mm across. Put the coin over the drawing and resize until the edge just hides behind it.",
     shape: "coin",
     widthMillimetres: 25.75,
     heightMillimetres: 25.75,
@@ -21,7 +19,6 @@ const calibrationObjects = [
   {
     id: "euro-1",
     name: "€1 coin",
-    detail: "23.25 mm across. Put the coin over the drawing and resize until the edge just hides behind it.",
     shape: "coin",
     widthMillimetres: 23.25,
     heightMillimetres: 23.25,
@@ -30,7 +27,6 @@ const calibrationObjects = [
   {
     id: "quarter",
     name: "US quarter",
-    detail: "24.26 mm across. Put the coin over the drawing and resize until the edge just hides behind it.",
     shape: "coin",
     widthMillimetres: 24.26,
     heightMillimetres: 24.26,
@@ -39,7 +35,6 @@ const calibrationObjects = [
   {
     id: "a4",
     name: "A4 paper",
-    detail: "The short edge is 210 mm. Hold the sheet against the screen with its corner on the top left of the drawing. Needs a laptop or bigger.",
     shape: "paper",
     widthMillimetres: 210,
     heightMillimetres: 50,
@@ -47,7 +42,6 @@ const calibrationObjects = [
   {
     id: "ruler",
     name: "A ruler",
-    detail: "Hold it against the screen and match 0 to 10 cm.",
     shape: "ruler",
     widthMillimetres: 100,
     heightMillimetres: 14,
@@ -63,7 +57,6 @@ export class Calibration {
     this.doneButton = root.querySelector("#calibration-done");
     this.hasAdjusted = false;
     this.picker = root.querySelector("#calibration-objects");
-    this.detail = root.querySelector("#calibration-detail");
     this.pad = root.querySelector("#calibration-pad");
     this.drawing = root.querySelector("#calibration-drawing");
     this.handle = root.querySelector("#calibration-handle");
@@ -80,7 +73,6 @@ export class Calibration {
   open({ pixelsPerMillimetre, isAlreadyCalibrated }) {
     this.pixelsPerMillimetre = pixelsPerMillimetre;
     this.hasAdjusted = isAlreadyCalibrated;
-    this.doneButton.disabled = !isAlreadyCalibrated;
     this.selectObject("card");
   }
 
@@ -113,9 +105,7 @@ export class Calibration {
       this.adjust(this.pixelsPerMillimetre + this.fineStep());
     });
     this.doneButton.addEventListener("click", () => {
-      if (this.hasAdjusted) {
-        this.onDone(this.pixelsPerMillimetre);
-      }
+      this.onDone(this.pixelsPerMillimetre);
     });
 
     this.handle.addEventListener("pointerdown", (event) => this.startDrag(event));
@@ -155,7 +145,6 @@ export class Calibration {
     this.calibrationObject = found;
     const radio = this.picker.querySelector(`input[value="${id}"]`);
     radio.checked = true;
-    this.detail.textContent = found.detail;
     this.drawing.className = `calibration-drawing calibration-${found.shape}`;
     if (found.metal) {
       this.drawing.dataset.metal = found.metal;
@@ -206,7 +195,6 @@ export class Calibration {
 
   adjust(pixelsPerMillimetre) {
     this.hasAdjusted = true;
-    this.doneButton.disabled = false;
     this.setPixelsPerMillimetre(pixelsPerMillimetre);
   }
 
@@ -235,7 +223,7 @@ export class Calibration {
     const pixelsPerCentimetre = (this.pixelsPerMillimetre * 10).toFixed(1);
     const atLimit = this.pixelsPerMillimetre >= this.maximumPixelsPerMillimetre - 0.001;
     if (!this.hasAdjusted) {
-      this.readout.textContent = "Drag the handle or the slider until it matches, then you can play.";
+      this.readout.textContent = "Drag the handle or the slider until it matches.";
     } else if (atLimit) {
       this.readout.textContent = "That's as big as it goes on this screen. If it still doesn't match, pick something smaller.";
     } else {
