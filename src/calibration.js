@@ -9,6 +9,7 @@ const calibrationObjects = [
     widthMillimetres: 85.6,
     heightMillimetres: 53.98,
     isMeasuredByHeight: true,
+    canRunOffScreen: true,
   },
   {
     id: "euro-2",
@@ -52,6 +53,7 @@ const calibrationObjects = [
     measuredSide: "length",
     widthMillimetres: 100,
     heightMillimetres: 14,
+    canRunOffScreen: true,
   },
 ];
 
@@ -158,7 +160,6 @@ export class Calibration {
     } else {
       delete this.drawing.dataset.metal;
     }
-    this.pad.classList.toggle("is-measured-by-height", Boolean(found.isMeasuredByHeight));
     this.drawing.replaceChildren(...this.drawingParts(found));
     this.updateLimits();
     this.render();
@@ -189,7 +190,7 @@ export class Calibration {
 
   updateLimits() {
     const largestPixelsPerMillimetre = 12;
-    if (this.calibrationObject.isMeasuredByHeight) {
+    if (this.calibrationObject.canRunOffScreen) {
       this.maximumPixelsPerMillimetre = largestPixelsPerMillimetre;
     } else {
       const handleRoom = 16;
@@ -237,6 +238,8 @@ export class Calibration {
     const atLimit = this.pixelsPerMillimetre >= this.maximumPixelsPerMillimetre - 0.001;
     if (!this.hasAdjusted && this.calibrationObject.isMeasuredByHeight) {
       this.readout.textContent = "Hold your card against the left edge and match the height. The rest can run off the screen.";
+    } else if (!this.hasAdjusted && this.calibrationObject.shape === "ruler") {
+      this.readout.textContent = "Match the centimetre marks you can see. The rest can run off the screen.";
     } else if (!this.hasAdjusted) {
       this.readout.textContent = "Hold the real object against the drawing to compare.";
     } else if (atLimit) {
